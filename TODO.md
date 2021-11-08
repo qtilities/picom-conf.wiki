@@ -57,7 +57,7 @@ Note: why no `xr-glx-hybrid`?
 | glx-use-copysubbuffermesa | bool   |      x       |   x   |     x      | 
 | glx-use-gpushader4        | bool   |      x       |   D   |     x      | 
 | opengl                    | -      |      x       |   ✓   |     x      | backend-glx
-| xrender-sync              | bool   |      x       |   D   |            | Use `xrender-sync-fence`
+| xrender-sync              | bool   |      x       |   D   |     x      | Use `xrender-sync-fence`
 | xrender-sync-fence        | bool   |      x       |   ✓   |            | 
 
 ## Fading
