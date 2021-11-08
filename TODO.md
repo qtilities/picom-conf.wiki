@@ -16,28 +16,28 @@ D = Deprecated
 
 ## Picom only (from `next` branch)
 
-| Name                    | Type   | Comment
-| :---                    | :---   | :---
-| blur-deviation          | bool   |
-| blur-method             | string |
-| blur-size               | int    |
-| blur-strength           | int    |
-| clip-shadow-above       | list   |
-| corner-radius           | int    |
-| debug-mode              | bool   |
-| diagnostics             | bool   |
-| experimental-backends   | bool   |
-| log-file                | string |
-| log-level               | string |
-| log-path                | string |
-| max-brightness          | double | Requires `no-use-damage` or experimental glx backend
-| monitor-repaint         | bool   | xrender debug only
-| no-ewmh-fullscreen      | bool   |
-| no-vsync                | bool   |
-| no-use-damage           | bool   |
-| rounded-corners-exclude | list   |
-| transparent-clipping    | bool   |
-| use-damage              | bool   |
+| Name                    | Type   |  picom-conf | Comment
+| :---                    | :---   |    :---:    | :---
+| blur-deviation          | double |             | In the sample config file it's a bool? Default: 0.84089642.
+| blur-method             | string |             | `none` (default) or `kernel`. `gaussian`, `box` and `dual_kawase` experimental backends only.
+| blur-size               | int    |             | Required by `gaussian` and `box` blur methods, default: 3.
+| blur-strength           | int    |             | Strength of the `dual_kawase` blur method. Range: 0-20. Default: 5
+| clip-shadow-above       | list   |             | 
+| corner-radius           | int    |             | Conflicts with `transparent-clipping`. Default: 0
+| debug-mode              | bool   |      ?      | Only works with the experimental backends
+| diagnostics             | bool   |      x      | Only from command line (?)
+| experimental-backends   | bool   |      x      | Not available in the config file
+| log-file                | string |             | Absolute path recommended. Prints to file instead stderr
+| log-level               | string |             | `TRACE` (`log-file` recommended), `DEBUG`, `INFO`, `WARN`, `ERROR`
+| log-path                | string |             | 
+| max-brightness          | double |             | Requires `no-use-damage` or experimental glx backend
+| monitor-repaint         | bool   |      ✓      | xrender debug only
+| no-ewmh-fullscreen      | bool   |      ✓      | 
+| no-vsync                | bool   |      ✓      | 
+| no-use-damage           | bool   |      ✓      | 
+| rounded-corners-exclude | list   |             | 
+| transparent-clipping    | bool   |      ✓      | 
+| use-damage              | bool   |      ✓      | 
 
 ## Backend
 
@@ -51,14 +51,14 @@ Note: why no `xr-glx-hybrid`?
 | backend-glx               | +      |      +       |   +   |     +      | 
 | backend-xrender           | +      |      +       |   +   |     +      | 
 | glx-copy-from-front       | bool   |      x       |   x   |     x      | 
-| glx-no-rebind-pixmap      | bool   |      x       |   ✓   |            | 
-| glx-no-stencil            | bool   |      x       |   ✓   |            | 
+| glx-no-rebind-pixmap      | bool   |      x       |   ✓   |     ✓      | 
+| glx-no-stencil            | bool   |      x       |   ✓   |     ✓      | 
 | glx-swap-method           | string |      x       |   D   |     x      | replaced by `use-damage`
 | glx-use-copysubbuffermesa | bool   |      x       |   x   |     x      | 
 | glx-use-gpushader4        | bool   |      x       |   D   |     x      | 
 | opengl                    | -      |      x       |   ✓   |     x      | backend-glx
 | xrender-sync              | bool   |      x       |   D   |     x      | Use `xrender-sync-fence`
-| xrender-sync-fence        | bool   |      x       |   ✓   |            | 
+| xrender-sync-fence        | bool   |      x       |   ✓   |     ✓      | 
 
 ## Fading
 
@@ -69,7 +69,7 @@ Note: why no `xr-glx-hybrid`?
 | fade-in-step             | double |      ✓       |   ✓   |     ✓      | 
 | fade-out-step            | double |      ✓       |   ✓   |     ✓      | 
 | fading                   | bool   |      ✓       |   ✓   |     ✓      | 
-| no-fading-destroyed-argb | bool   |      x       |   ✓   |            | 
+| no-fading-destroyed-argb | bool   |      x       |   ✓   |     ✓      | Workaround of bugs in Openbox, Fluxbox, etc.
 | no-fading-openclose      | bool   |      ✓       |   ✓   |     ✓      | 
 
 ## General
@@ -78,36 +78,36 @@ Note: why no `xr-glx-hybrid`?
 | :---                        | :---   |    :---:     | :---: |   :---:    | :---
 | benchmark                   | long   |      x       |   ✓   |            | 
 | benchmark-wid               | long   |      x       |   ✓   |            | 
-| daemon                      | bool   |      x       |   ✓   |            | 
-| dbus                        | bool   |      x       |   ✓   |            | 
-| detect-client-leader        | bool   |      x       |   ✓   |            | 
-| detect-client-opacity       | bool   |      x       |   ✓   |            | 
-| detect-rounded-corners      | bool   |      x       |   ✓   |            | 
-| detect-transient            | bool   |      x       |   ✓   |            | 
-| dbe                         | bool   |      x       |   ✓   |            | 
+| daemon                      | bool   |      x       |   ✓   |     ✓      | 
+| dbus                        | bool   |      x       |   ✓   |     ✓      | 
+| detect-client-leader        | bool   |      x       |   ✓   |     ✓      | 
+| detect-client-opacity       | bool   |      x       |   ✓   |     ✓      | 
+| detect-rounded-corners      | bool   |      x       |   ✓   |     ✓      | 
+| detect-transient            | bool   |      x       |   ✓   |     ✓      | 
+| dbe                         | bool   |      x       |   x   |     x      | 
 | focus-exclude               | list   |      x       |   ✓   |            | 
-| force-win-blend             | bool   |      x       |   ✓   |            | 
+| force-win-blend             | bool   |      x       |   ✓   |     ✓      | 
 | glx-fshader-win             | string |      x       |   ✓   |            | 
 | invert-color-include        | list   |      x       |   ✓   |            | 
-| mark-ovredir-focused        | bool   |      x       |   ✓   |            | 
-| mark-wmwin-focused          | bool   |      x       |   ✓   |            | 
+| mark-ovredir-focused        | bool   |      x       |   ✓   |     ✓      | 
+| mark-wmwin-focused          | bool   |      x       |   ✓   |     ✓      | 
 | no-name-pixmap              | -      |      x       |   D   |     x      | 
-| no-x-selection              | bool   |      x       |   ✓   |            | 
+| no-x-selection              | bool   |      x       |   ✓   |     ?      | 
 | paint-exclude               | list   |      x       |   ✓   |            | 
 | paint-on-overlay            | bool   |      x       |   D   |     x      | Enabled whenever possible
 | refresh-rate                | int    |      x       |   ✓   |            | 
 | resize-damage               | int    |      x       |   ✓   |            | 
 | respect-prop-shadow         | -      |      x       |   D   |     x      | 
-| show-all-xerrors            | bool   |      x       |   ✓   |            | 
-| sw-opti                     | bool   |      x       |   ✓   |            | 
+| show-all-xerrors            | bool   |      x       |   ✓   |     ✓      | 
+| sw-opti                     | bool   |      x       |   D?  |     ?      | 
 | unredir-if-possible         | bool   |      x       |   ✓   |            | 
 | unredir-if-possible-delay   | int    |      x       |   ✓   |            | 
 | unredir-if-possible-exclude | list   |      x       |   ✓   |            | 
-| use-ewmh-active-win         | bool   |      x       |   ✓   |            | 
+| use-ewmh-active-win         | bool   |      x       |   ✓   |     ✓      | 
 | version                     | string |      x       |   ✓   |     x      | 
-| vsync                       | bool   |      x       |   !   |            | was string type, `none` replaced with `false`
+| vsync                       | bool   |      x       |   !   |     ✓      | Was string type, `none` replaced with `false`
 | vsync-aggressive            | bool   |      x       |   D   |     x      | 
-| vsync-use-glfinish          | bool   |      x       |   ✓   |            | 
+| vsync-use-glfinish          | bool   |      x       |   ✓   |     ✓      | 
 | wintypes                    | struct |      x       |   ✓   |            | 
 | write-pid-path              | string |      x       |   ✓   |            | 
 
@@ -126,7 +126,7 @@ Note: why no `xr-glx-hybrid`?
 | inactive-dim              | double |      ✓       |   ✓   |     ✓      | 
 | inactive-dim-fixed        | bool   |      ✓       |   ✓   |     ✓      | 
 | inactive-opacity          | double |      ✓       |   ✓   |     ✓      | 
-| inactive-opacity-override | bool   |      x       |   ✓   |            | 
+| inactive-opacity-override | bool   |      x       |   ✓   |     ✓      | 
 | menu-opacity              | double |      ✓       |   D   |     x      | Use the wintype option `opacity` of `popup_menu` and `dropdown_menu`
 | opacity-rule              | list   |      x       |   ✓   |            | 
 
