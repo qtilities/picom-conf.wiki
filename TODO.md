@@ -36,7 +36,7 @@ D = Deprecated
 | no-vsync                | bool   |      ✓      | 
 | no-use-damage           | bool   |      ✓      | 
 | rounded-corners-exclude | list   |             | 
-| transparent-clipping    | bool   |      ✓      | 
+| transparent-clipping    | bool   |      ?      | Only works with the experimental backends
 | use-damage              | bool   |      ✓      | 
 
 ## Backend
