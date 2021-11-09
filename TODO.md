@@ -36,7 +36,7 @@ D = Deprecated
 | no-vsync                | bool   |      ✓      | 
 | no-use-damage           | bool   |      ✓      | 
 | rounded-corners-exclude | list   |             | 
-| transparent-clipping    | bool   |      ?      | Only works with the experimental backends
+| transparent-clipping    | bool   |      x      | Only works with the experimental backends
 | use-damage              | bool   |      ✓      | 
 
 ## Backend
@@ -78,8 +78,8 @@ Note: why no `xr-glx-hybrid`?
 | :---                        | :---   |    :---:     | :---: |   :---:    | :---
 | benchmark                   | long   |      x       |   ✓   |            | 
 | benchmark-wid               | long   |      x       |   ✓   |            | 
-| daemon                      | bool   |      x       |   ✓   |     ✓      | 
-| dbus                        | bool   |      x       |   ✓   |     ✓      | 
+| daemon                      | bool   |      x       |   ✓   |     x      | Only from command line
+| dbus                        | bool   |      x       |   ✓   |     x      | Only from command line
 | detect-client-leader        | bool   |      x       |   ✓   |     ✓      | 
 | detect-client-opacity       | bool   |      x       |   ✓   |     ✓      | 
 | detect-rounded-corners      | bool   |      x       |   ✓   |     ✓      | 
